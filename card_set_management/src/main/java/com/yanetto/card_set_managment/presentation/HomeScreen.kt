@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -75,8 +76,8 @@ fun HomeScreen(
     if (showDialog != DialogType.NONE) {
         EnterNameDialog(
             text = when (showDialog) {
-                DialogType.EDIT -> "Введите новое название"
-                DialogType.CREATE -> "Введите название набора"
+                DialogType.EDIT -> stringResource(R.string.deck_name_edit_title)
+                DialogType.CREATE -> stringResource(R.string.deck_name_create_title)
                 DialogType.NONE -> ""
             },
             viewModel = viewModel,
@@ -116,14 +117,14 @@ fun HomeScreen(
             Text(
                 modifier = Modifier
                     .fillMaxWidth(),
-                text = "Наборы карточек",
+                text = stringResource(R.string.decks_title),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold
             )
             Icon(
                 painter = painterResource(id = R.drawable.add),
-                contentDescription = "Добавить набор",
+                contentDescription = stringResource(R.string.deck_add),
                 modifier = Modifier
                     .size(28.dp)
                     .clip(CircleShape)
@@ -171,7 +172,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.weight(1f))
                         Icon(
                             painter = painterResource(id = R.drawable.learn),
-                            contentDescription = "Учить",
+                            contentDescription = stringResource(R.string.deck_study),
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(CircleShape)
@@ -180,7 +181,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.size(8.dp))
                         Icon(
                             painter = painterResource(id = R.drawable.more),
-                            contentDescription = "Редактировать",
+                            contentDescription = stringResource(R.string.deck_options),
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(CircleShape)
@@ -241,14 +242,14 @@ fun EnterNameDialog(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "Назад",
+                            text = stringResource(R.string.deck_dialog_cancel),
                             color = MaterialTheme.colorScheme.tertiary,
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.clickable { onDismiss() }
                         )
                         Spacer(modifier = Modifier.size(16.dp))
                         Text(
-                            text = "Далее",
+                            text = stringResource(R.string.deck_dialog_save),
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.bodyMedium,
@@ -332,21 +333,21 @@ fun EditPopup(
                     Card {
                         Column {
                             SimpleTextButton(
-                                text = "Поменять цвет",
+                                text = stringResource(R.string.deck_change_color),
                                 onClick = { onChangeColorClick(); onDismiss() },
                                 painter = painterResource(id = R.drawable.choose_color),
                                 modifier = Modifier.padding(horizontal = 8.dp)
                             )
 
                             SimpleTextButton(
-                                text = "Изменить название",
+                                text = stringResource(R.string.deck_rename),
                                 onClick = { onEditButtonClick(); onDismiss() },
                                 painter = painterResource(id = R.drawable.edit),
                                 modifier = Modifier.padding(horizontal = 8.dp)
                             )
 
                             SimpleTextButton(
-                                text = "Удалить",
+                                text = stringResource(R.string.deck_delete),
                                 onClick = { onDeleteButtonClick(); onDismiss() },
                                 color = MaterialTheme.colorScheme.error,
                                 painter = painterResource(id = R.drawable.delete),
@@ -359,7 +360,7 @@ fun EditPopup(
 
                     Card {
                         SimpleTextButton(
-                            text = "Закрыть",
+                            text = stringResource(R.string.deck_close),
                             onClick = onDismiss,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )

@@ -5,6 +5,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yanetto.card_editor.R
 import com.yanetto.card_editor.domain.DeleteCardUseCase
 import com.yanetto.card_editor.domain.GetCardByIdUseCase
 import com.yanetto.card_editor.domain.InsertCardUseCase
@@ -115,7 +116,7 @@ class EditScreenViewModel @Inject constructor(
                 Log.e("GPT_ERROR", e.stackTraceToString())
                 Toast.makeText(
                     context,
-                    "Проверьте подключение к интернету и попробуйте снова",
+                    R.string.card_editor_generation_error,
                     Toast.LENGTH_LONG
                 ).show()
             }

@@ -1,35 +1,53 @@
 # FlashIt
 
-## Описание
-FlashIt - это Android-приложение для создания наборов флеш-карточек, предназначенное для эффективного запоминания информации. Оно позволяет пользователям создавать, редактировать, удалять карточки и наборы, а также использовать YandexGPT для атоматической генерации ответа на вопросы в карточках.
+FlashIt is a native Android application for creating, managing,
+and studying flashcards. Built with Kotlin and Jetpack Compose,
+it features a modular architecture, local data persistence,
+and AI-assisted answer generation powered by YandexGPT.
 
-## Скриншоты
+## Screenshots
+
 <p align="center">
-  <img src="screenshots/main_screen.png" alt="Главный экран" width="300"/>
-  <img src="screenshots/card_set_screen.png" alt="Набор карточек" width="300"/>
-  <img src="screenshots/card_editor_screen.png" alt="Редактирование карточки" width="300"/>
-  <img src="screenshots/card_management.png" alt="Настройки карточки" width="300"/>
-  <img src="screenshots/cards_learning.png" alt="Режим обучения" width="300"/>
-  <img src="screenshots/cards_learning_completed.png" alt="Обучение завершено" width="300"/>
+  <img src="screenshots/main_screen.png" alt="Home screen" width="250"/>
+  <img src="screenshots/card_set_screen.png" alt="Flashcard deck" width="250"/>
+  <img src="screenshots/card_editor_screen.png" alt="Flashcard editor" width="250"/>
+  <img src="screenshots/card_management.png" alt="Flashcard management" width="250"/>
+  <img src="screenshots/cards_learning.png" alt="Study mode" width="250"/>
+  <img src="screenshots/cards_learning_completed.png" alt="Completed study session" width="250"/>
 </p>
 
-## Возможности
-1. Создание, редактирование, удаление наборов карточек;
-2. Создание, редактирование, удаление карточек в наборе;
-3. Генерация ответа на вопрос карточки с использованием YandexGPT.
+## Features
 
-## Использованные технологии и библиотеки
-- Koltin;
-- Coroutines и Flow;
-- Jetpack Compose и Jetpack Naviagtion;
-- Локальная БД Room;
-- Dagger Hilt;
-- OkHttp, KotlinSerialization.
+- Create, edit, and delete flashcard decks
+- Manage individual flashcards within a deck
+- Study flashcards in randomized review sessions
+- Repeat flashcards marked as unknown during a study session
+- Generate answers to flashcard questions using YandexGPT
+- Store flashcards and decks locally
 
-## Описание модулей
-- **card_editor** - модуль для создания/удаления/редактирования карточек в наборе;
-- **card_grid** - модуль для отображения карточек в наборе в виде сетки;
-- **card_learn** - модуль для режима заучивания карточек;
-- **card_set_management** - модуль для создания/удаления/редактирования наборов карточек;
-- **core** - модуль, содержащий локальную БД, к которой обращаются другие модули;
-- **network** - модуль с репозиторием для получения и обработки ответа, получаемого от YandexGPT.
+## Tech Stack
+
+- Kotlin
+- Coroutines and Flow
+- Jetpack Compose
+- Navigation Compose
+- Room
+- Dagger Hilt
+- OkHttp
+- kotlinx.serialization
+- YandexGPT
+
+## Project Structure
+
+The application follows the MVVM pattern and uses feature-based
+Gradle modularization. UI state is managed with ViewModel and
+StateFlow, while data access is organized through repositories
+and use cases. Dependency injection is handled by Dagger Hilt.
+
+- `app` — Application entry point and navigation
+- `card_set_management` — Flashcard deck management
+- `card_grid` — Flashcard browsing and management
+- `card_editor` — Flashcard creation and editing
+- `card_learn` — Flashcard study mode
+- `core` — Shared domain models and local data persistence
+- `network` — YandexGPT API integration

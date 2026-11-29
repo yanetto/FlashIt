@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deck_name_edit_title">Enter a new name</string>
+    <string name="deck_name_create_title">Enter a deck name</string>
+    <string name="decks_title">Flashcard decks</string>
+    <string name="deck_add">Add deck</string>
+    <string name="deck_study">Study deck</string>
+    <string name="deck_options">Deck options</string>
+    <string name="deck_dialog_cancel">Cancel</string>
+    <string name="deck_dialog_save">Save</string>
+    <string name="deck_change_color">Change color</string>
+    <string name="deck_rename">Rename deck</string>
+    <string name="deck_delete">Delete</string>
+    <string name="deck_close">Close</string>
+</resources>

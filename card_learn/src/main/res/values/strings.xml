@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tap_on_card_to_flip_it">Нажмите на карточку, чтобы перевернуть ее</string>
+    <string name="card_learn_unknown">Still learning</string>
+    <string name="card_learn_known">Got it</string>
+    <string name="card_learn_completed">All flashcards reviewed!</string>
+    <string name="card_learn_continue">Continue</string>
+    <string name="tap_on_card_to_flip_it">Tap the card to flip it</string>
+    <string name="card_learn_progress">%1$d/%2$d</string>
 </resources>
