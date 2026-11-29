@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -98,7 +99,7 @@ fun EditScreen(
         onCopyButtonClick = {
             val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val text = ClipData.newPlainText(
-                "CARD_TEXT",
+                context.getString(R.string.card_editor_clipboard_label),
                 "${uiState.value.currentCard.question}\n${uiState.value.currentCard.answer}"
             )
             clipboardManager.setPrimaryClip(text)
@@ -128,12 +129,18 @@ fun EditScreen(
                     .align(Alignment.CenterStart)
                     .clickable { onDoneClick(uiState.value.currentCard.setId) },
                 painter = painterResource(R.drawable.back),
-                contentDescription = null
+                contentDescription = stringResource(R.string.card_editor_back)
             )
             Text(
                 modifier = Modifier
                     .fillMaxWidth(),
-                text = if (uiState.value.currentCard.id == 0) "Новая карточка" else "Редактирование",
+                text = stringResource(
+                    if (uiState.value.currentCard.id == 0) {
+                        R.string.card_editor_new_title
+                    } else {
+                        R.string.card_editor_edit_title
+                    }
+                ),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold
@@ -153,7 +160,7 @@ fun EditScreen(
                 value = uiState.value.currentCard.question,
                 onValueChange = { viewModel.changeQuestion(it) },
                 textStyle = MaterialTheme.typography.bodyLarge,
-                hint = "Введите вопрос"
+                hint = stringResource(R.string.card_editor_question_hint)
             )
 
             if (!uiState.value.isAnswerLoading) {
@@ -164,7 +171,7 @@ fun EditScreen(
                     value = uiState.value.currentCard.answer,
                     onValueChange = { viewModel.changeAnswer(it) },
                     textStyle = MaterialTheme.typography.bodyMedium,
-                    hint = "Введите ответ"
+                    hint = stringResource(R.string.card_editor_answer_hint)
                 )
             } else {
                 Column(
@@ -185,7 +192,7 @@ fun EditScreen(
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.more),
-                    contentDescription = "Редактировать",
+                    contentDescription = stringResource(R.string.card_editor_options),
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
@@ -194,7 +201,7 @@ fun EditScreen(
                 Spacer(modifier = Modifier.size(8.dp))
                 Icon(
                     painter = painterResource(id = R.drawable.check),
-                    contentDescription = "Готово",
+                    contentDescription = stringResource(R.string.card_editor_save),
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
@@ -350,21 +357,21 @@ fun EditPopup(
                     Card {
                         Column {
                             SimpleTextButton(
-                                text = "Скопировать текст",
+                                text = stringResource(R.string.card_editor_copy),
                                 onClick = { onCopyButtonClick(); onDismiss() },
                                 painter = painterResource(id = R.drawable.copy),
                                 modifier = Modifier.padding(horizontal = 8.dp)
                             )
 
                             SimpleTextButton(
-                                text = "Сгенерировать ответ",
+                                text = stringResource(R.string.card_editor_generate),
                                 onClick = { onGenerateButtonClick(); onDismiss() },
                                 painter = painterResource(id = R.drawable.generate),
                                 modifier = Modifier.padding(horizontal = 8.dp)
                             )
 
                             SimpleTextButton(
-                                text = "Удалить",
+                                text = stringResource(R.string.card_editor_delete),
                                 onClick = { onDeleteButtonClick(); onDismiss() },
                                 color = MaterialTheme.colorScheme.error,
                                 painter = painterResource(id = R.drawable.delete),
@@ -377,7 +384,7 @@ fun EditPopup(
 
                     Card {
                         SimpleTextButton(
-                            text = "Закрыть",
+                            text = stringResource(R.string.card_editor_close),
                             onClick = onDismiss,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )

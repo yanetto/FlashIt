@@ -1,11 +1,14 @@
 package com.yanetto.network.data.repository
 
+import android.content.Context
 import android.util.Log
 import com.yanetto.network.BuildConfig
+import com.yanetto.network.R
 import com.yanetto.network.domain.model.CompletionOptions
 import com.yanetto.network.domain.model.Message
 import com.yanetto.network.domain.model.Prompt
 import com.yanetto.network.domain.model.Response
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
@@ -16,7 +19,10 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import javax.inject.Inject
 
-class GptRepository @Inject constructor(private val client: OkHttpClient) {
+class GptRepository @Inject constructor(
+    private val client: OkHttpClient,
+    @ApplicationContext private val context: Context
+) {
     private val catalogId: String = BuildConfig.CATALOG_ID
     private val apiKey: String = BuildConfig.API_KEY
     private val baseUrl = "https://llm.api.cloud.yandex.net/foundationModels/v1/completion"
@@ -32,7 +38,7 @@ class GptRepository @Inject constructor(private val client: OkHttpClient) {
             messages = listOf(
                 Message(
                     role = "system",
-                    text = "Ты помогаешь мне писать краткие ответы на вопросы, чтобы записать их на карточках для обучения"
+                    text = context.getString(R.string.gpt_system_prompt)
                 ),
                 Message(
                     role = "user",

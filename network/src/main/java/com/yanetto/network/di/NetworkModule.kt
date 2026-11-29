@@ -1,9 +1,11 @@
 package com.yanetto.network.di
 
+import android.content.Context
 import com.yanetto.network.data.repository.GptRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import javax.inject.Singleton
@@ -20,7 +22,10 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideGptRepository(client: OkHttpClient): GptRepository {
-        return GptRepository(client)
+    fun provideGptRepository(
+        client: OkHttpClient,
+        @ApplicationContext context: Context
+    ): GptRepository {
+        return GptRepository(client, context)
     }
 }

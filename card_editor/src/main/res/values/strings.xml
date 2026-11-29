@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_editor_new_title">New flashcard</string>
+    <string name="card_editor_edit_title">Edit flashcard</string>
+    <string name="card_editor_question_hint">Enter a question</string>
+    <string name="card_editor_answer_hint">Enter an answer</string>
+    <string name="card_editor_options">Card options</string>
+    <string name="card_editor_save">Save flashcard</string>
+    <string name="card_editor_copy">Copy text</string>
+    <string name="card_editor_generate">Generate answer</string>
+    <string name="card_editor_delete">Delete</string>
+    <string name="card_editor_close">Close</string>
+    <string name="card_editor_back">Back</string>
+    <string name="card_editor_clipboard_label">Flashcard text</string>
+    <string name="card_editor_generation_error">Check your internet connection and try again.</string>
+</resources>

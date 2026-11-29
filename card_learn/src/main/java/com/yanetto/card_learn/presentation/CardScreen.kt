@@ -83,7 +83,11 @@ fun CardScreen(
 
         Spacer(modifier = Modifier.size(16.dp))
 
-        val counter = "${uiState.value.currentCardIndex + 1}/${uiState.value.cards.size}"
+        val counter = stringResource(
+            R.string.card_learn_progress,
+            uiState.value.currentCardIndex + 1,
+            uiState.value.cards.size
+        )
         Text(
             modifier = Modifier
                 .fillMaxWidth()
@@ -135,7 +139,7 @@ fun CardScreen(
                         )
                     }
                     Text(
-                        text = "Не знаю",
+                        text = stringResource(R.string.card_learn_unknown),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFFf4b1ab),
                         modifier = Modifier.padding(4.dp).align(Alignment.CenterHorizontally)
@@ -167,7 +171,7 @@ fun CardScreen(
                         )
                     }
                     Text(
-                        text = "Знаю",
+                        text = stringResource(R.string.card_learn_known),
                         color = Color(0xFFa8d5ba),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(4.dp).align(Alignment.CenterHorizontally)
@@ -196,7 +200,7 @@ fun CardScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Все карточки изучены!",
+                    text = stringResource(R.string.card_learn_completed),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
@@ -220,7 +224,7 @@ fun CardScreen(
                     colors = CardDefaults.cardColors().copy(containerColor = MaterialTheme.colorScheme.background)
                 ) {
                     Text(
-                        text = "Продолжить",
+                        text = stringResource(R.string.card_learn_continue),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpt_system_prompt">Help me write concise answers to questions for study flashcards. Answer in English.</string>
+</resources>
